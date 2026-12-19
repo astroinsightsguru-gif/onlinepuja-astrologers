@@ -243,7 +243,20 @@ class PartnerSession extends ChangeNotifier {
     await logout();
   }
 
+  void _clearBreakTimer() {
+    _breakTimer?.cancel();
+    _breakTimer = null;
+    activeBreakMinutes = null;
+  }
+
+  @override
+  void dispose() {
+    _clearBreakTimer();
+    super.dispose();
+  }
+
   Future<void> logout() async {
+    _clearBreakTimer();
     await AuthApi.instance.logout();
     user = null;
     notifyListeners();
