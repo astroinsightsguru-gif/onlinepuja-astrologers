@@ -111,7 +111,9 @@ class PartnerSession extends ChangeNotifier {
 
   /// Start a timed break (DND) that automatically restores Online status.
   void startBreak(int minutes) {
-    cancelBreak();
+    if (minutes <= 0) return;
+    // Replacing a timer must not send an intermediate Online request.
+    _breakTimer?.cancel();
     activeBreakMinutes = minutes;
     setStatus(chat: 'Offline', call: 'Offline', videoCall: 'Offline');
     _breakTimer = Timer(Duration(minutes: minutes), () {
